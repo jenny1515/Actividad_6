@@ -1,0 +1,23 @@
+<div class="card p-4">
+  <h3>{{ isEdit ? 'Actualizar usuario' : 'Nuevo usuario' }}</h3>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input class="form-control" formControlName="name">
+      <div *ngIf="form.controls.name.touched && form.controls.name.invalid" class="text-danger">Nombre requerido</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input class="form-control" formControlName="email">
+      <div *ngIf="form.controls.email.touched && form.controls.email.invalid" class="text-danger">Email inválido</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Teléfono</label>
+      <input class="form-control" formControlName="phone">
+    </div>
+
+    <button class="btn btn-primary" type="submit" [disabled]="loading">{{ isEdit ? 'Actualizar' : 'Guardar' }}</button>
+  </form>
+</div>

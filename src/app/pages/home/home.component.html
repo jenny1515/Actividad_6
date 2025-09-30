@@ -1,0 +1,22 @@
+<div *ngIf="loading" class="text-center">Cargando...</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-3">
+  <div class="col" *ngFor="let user of users">
+    <div class="card h-100">
+      <img *ngIf="user.avatar" [src]="user.avatar" class="card-img-top" alt="avatar">
+      <div class="card-body">
+        <h5 class="card-title">{{ user.name || 'Sin nombre' }}</h5>
+        <p class="card-text">{{ user.email }}</p>
+        <a class="btn btn-sm btn-primary me-2" [routerLink]="['/user', user._id]">Ver detalle</a>
+        <a class="btn btn-sm btn-warning me-2" [routerLink]="['/updateuser', user._id]">Actualizar</a>
+        <button class="btn btn-sm btn-danger" (click)="deleteUser(user._id)">Borrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4 d-flex justify-content-between">
+  <button class="btn btn-secondary" (click)="prev()" [disabled]="page===1">Anterior</button>
+  <div>Página {{page}}</div>
+  <button class="btn btn-secondary" (click)="next()">Siguiente</button>
+</div>
